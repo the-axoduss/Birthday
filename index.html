@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>For My Jaan ❤️ Janhavi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Alex+Brush&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --rose:#b4275a;
+    --rose-deep:#8d1c46;
+    --rose-soft:#e87aa3;
+    --cream:#fff6f8;
+    --ink:#5a2030;
+
+    /* ---- Baby photo placement inside the frame (tweak if needed) ---- */
+    --baby-left:9.5%;
+    --baby-top:5.5%;
+    --baby-width:78.5%;
+    --baby-height:38%;
+    --baby-rotate:2deg;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{
+    width:100%;height:100%;overflow:hidden;
+    background:#1a0a12;
+    color:var(--ink);
+    font-family:"Kalam",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;
+    touch-action:none;
+  }
+
+  /* ============ AMBIENT BACKGROUND ============ */
+  .ambient{
+    position:fixed;inset:0;z-index:0;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #ffd9e6 0%, #ffc2d8 28%, #ff9fc0 55%, #f06a98 100%);
+  }
+  .ambient::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(40% 30% at 18% 22%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(45% 35% at 85% 75%, rgba(255,255,255,.35), transparent 60%);
+    mix-blend-mode:screen;opacity:.7;
+  }
+  #hearts-bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+  .fh{position:absolute;bottom:-40px;will-change:transform,opacity;opacity:0;
+      filter:drop-shadow(0 4px 6px rgba(150,30,70,.25));}
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0) rotate(0);opacity:0;}
+    12%{opacity:.85;}
+    90%{opacity:.7;}
+    100%{transform:translateY(-112vh) translateX(var(--drift)) rotate(var(--spin));opacity:0;}
+  }
+
+  /* ============ INTRO (GIFT BOX) ============ */
+  .intro{
+    position:fixed;inset:0;z-index:30;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;
+    /* opaque gradient so the gift image's white blends away via multiply */
+    background:radial-gradient(120% 90% at 50% -10%, #ffd9e6 0%, #ffc2d8 28%, #ff9fc0 55%, #f06a98 100%);
+    isolation:isolate;
+  }
+  .intro__title{
+    font-family:"Great Vibes","Dancing Script",cursive;font-weight:400;
+    color:#fff;font-size:clamp(38px,11vw,64px);line-height:1.05;
+    text-shadow:0 3px 18px rgba(140,28,70,.55);
+    margin-bottom:6px;letter-spacing:.5px;
+  }
+  .intro__sub{
+    font-family:"Dancing Script",cursive;font-weight:600;color:#fff;opacity:.96;
+    font-size:clamp(16px,4.6vw,22px);
+    text-shadow:0 2px 10px rgba(140,28,70,.5);
+    margin-bottom:14px;
+  }
+  .gift-wrap{
+    position:relative;cursor:pointer;
+    width:min(74vw,300px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .gift-img{
+    width:100%;height:auto;display:block;
+    mix-blend-mode:multiply;            /* drops the white bg into the pink */
+    filter:drop-shadow(0 18px 22px rgba(120,20,60,.3));
+    pointer-events:none;
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  .gift-glow{
+    position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+    width:62%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,236,150,.9), rgba(255,170,90,.35) 45%, transparent 70%);
+    filter:blur(6px);opacity:.0;pointer-events:none;
+  }
+  .gift-ring{
+    position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+    width:58%;aspect-ratio:1;border-radius:50%;
+    border:2px solid rgba(255,255,255,.8);
+    box-shadow:0 0 30px rgba(255,255,255,.6);
+    animation:ring 2.2s ease-out infinite;pointer-events:none;
+  }
+  @keyframes ring{
+    0%{transform:translate(-50%,-50%) scale(.7);opacity:.0;}
+    35%{opacity:.55;}
+    100%{transform:translate(-50%,-50%) scale(1.5);opacity:0;}
+  }
+  .tap-hint{
+    margin-top:20px;font-family:"Dancing Script",cursive;font-weight:700;
+    color:#fff;font-size:clamp(17px,5vw,22px);
+    background:rgba(180,39,90,.45);backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.45);
+    padding:9px 18px;border-radius:30px;
+    text-shadow:0 1px 6px rgba(120,20,60,.5);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+
+  /* big light bloom on open */
+  .bloom{
+    position:fixed;left:50%;top:50%;z-index:35;
+    width:40px;height:40px;border-radius:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:radial-gradient(circle,#fff 0%,#ffe7a8 30%,rgba(255,180,120,.5) 55%,transparent 72%);
+    pointer-events:none;opacity:0;
+  }
+
+  /* ============ DECK / SLIDES ============ */
+  .deck{
+    position:fixed;inset:0;z-index:20;
+    display:none;overflow:hidden;
+    opacity:0;
+  }
+  .track{
+    display:flex;height:100%;
+    width:calc(var(--n) * 100vw);
+    will-change:transform;
+  }
+  .slide{
+    width:100vw;height:100%;flex:0 0 100vw;
+    display:flex;align-items:center;justify-content:center;
+    padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));
+  }
+  .card{
+    position:relative;
+    width:min(94vw,430px);
+    height:min(90vh,720px);
+    border-radius:26px;overflow:hidden;
+    background:linear-gradient(160deg,#ffe3ee,#ffd0e2);
+    box-shadow:0 30px 70px rgba(120,20,60,.45), 0 2px 0 rgba(255,255,255,.5) inset;
+    border:6px solid rgba(255,255,255,.85);
+  }
+  .card__bg{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    display:block;
+  }
+  .card__bg.contain{object-fit:contain;background:#ffe7f0;}
+
+  /* caption — written directly on the background image (no card/panel) */
+  .cap{
+    position:absolute;left:26px;right:26px;
+    text-align:center;
+    opacity:0;transform:translateY(26px) scale(.97);
+    transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  .slide.active .cap{opacity:1;transform:translateY(0) scale(1);transition-delay:.25s;}
+  .cap.pos-top{top:26px;}
+  .cap.pos-center{top:50%;transform:translateY(calc(-50% + 26px)) scale(.97);}
+  .slide.active .cap.pos-center{transform:translateY(-50%) scale(1);}
+  .cap.pos-bottom{bottom:30px;}
+
+  .cap p{
+    font-family:"Great Vibes","Dancing Script",cursive;font-weight:400;
+    color:#9b1c44;
+    font-size:clamp(21px,5.9vw,33px);line-height:1.32;letter-spacing:.2px;
+    overflow-wrap:break-word;
+    text-shadow:0 1px 1px #fff, 0 0 6px rgba(255,255,255,.95),
+                0 2px 10px rgba(255,255,255,.9), 0 0 22px rgba(255,255,255,.6);
+  }
+  .cap .name{
+    font-family:"Great Vibes","Dancing Script",cursive;font-weight:400;
+    color:#8d1c46;
+    font-size:clamp(30px,8.4vw,48px);display:block;margin-bottom:2px;line-height:1.08;
+  }
+  .cap .emo{font-size:.58em;text-shadow:none;}
+
+  /* ---- frame slide (baby photo) ---- */
+  .frame-stage{
+    position:absolute;inset:0;
+    background:#f7c9da;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .frame-inner{
+    position:relative;width:100%;height:auto;aspect-ratio:3/4;max-height:100%;
+  }
+  .frame-tpl{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;
+  }
+  .baby{
+    position:absolute;
+    left:var(--baby-left);top:var(--baby-top);
+    width:var(--baby-width);height:var(--baby-height);
+    transform:rotate(var(--baby-rotate));
+    object-fit:cover;object-position:center 22%;
+    border-radius:2px;
+    box-shadow:0 6px 14px rgba(120,20,60,.25);
+  }
+  .baby-missing{
+    position:absolute;
+    left:var(--baby-left);top:var(--baby-top);
+    width:var(--baby-width);height:var(--baby-height);
+    transform:rotate(var(--baby-rotate));
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:repeating-linear-gradient(45deg,#ffd9e6,#ffd9e6 10px,#ffe9f1 10px,#ffe9f1 20px);
+    color:var(--rose);font-family:system-ui,sans-serif;font-weight:600;
+    font-size:13px;padding:10px;border-radius:2px;
+  }
+  .frame-note{
+    position:absolute;left:26%;top:55%;width:64%;height:36%;
+    transform:rotate(-2deg);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:10px;
+  }
+  .frame-note p{
+    font-family:"Great Vibes","Dancing Script",cursive;color:var(--rose-deep);
+    font-size:clamp(20px,5.4vw,28px);line-height:1.25;
+  }
+
+  /* ============ CONTROLS ============ */
+  .ui{position:fixed;inset:0;z-index:25;pointer-events:none;display:none;}
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.8);
+    color:var(--rose);font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;pointer-events:auto;
+    box-shadow:0 8px 20px rgba(160,40,90,.22);
+    transition:transform .2s ease,opacity .25s ease;
+  }
+  .nav:active{transform:translateY(-50%) scale(.9);}
+  .nav.prev{left:14px;}
+  .nav.next{right:14px;}
+  .nav.hide{opacity:0;pointer-events:none;}
+
+  .progress{
+    position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    display:flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.5);backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.7);
+    padding:7px 14px;border-radius:30px;pointer-events:auto;
+    box-shadow:0 8px 20px rgba(160,40,90,.2);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(180,39,90,.3);transition:all .3s ease;}
+  .dot.on{background:var(--rose);width:22px;border-radius:6px;}
+  .counter{font-family:system-ui,sans-serif;font-weight:600;color:var(--rose-deep);font-size:13px;margin-left:4px;}
+
+  .swipe-hint{
+    position:absolute;left:50%;bottom:62px;transform:translateX(-50%);
+    font-family:"Dancing Script",cursive;font-weight:600;color:var(--rose-deep);font-size:16px;
+    background:rgba(255,255,255,.6);padding:6px 14px;border-radius:20px;
+    pointer-events:none;animation:pulse 1.8s ease-in-out infinite;
+  }
+
+  .end-glow{
+    position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.25), transparent 60%);
+  }
+
+  /* tiny floating hearts inside cards */
+  .mini-heart{position:absolute;font-size:18px;opacity:.0;pointer-events:none;}
+</style>
+</head>
+<body>
+
+  <div class="ambient"></div>
+  <div id="hearts-bg"></div>
+
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <div class="intro__title">For My Love, Janhavi ❤️</div>
+    <div class="intro__sub">A little gift, made with all my heart… 🎁</div>
+    <div class="gift-wrap" id="gift">
+      <div class="gift-ring"></div>
+      <div class="gift-glow" id="giftGlow"></div>
+      <img class="gift-img" src="download (7).jpg" alt="gift" />
+    </div>
+    <div class="tap-hint" id="tapHint">Tap the gift 💝</div>
+  </div>
+
+  <div class="bloom" id="bloom"></div>
+
+  <!-- DECK -->
+  <div class="deck" id="deck">
+    <div class="track" id="track"></div>
+  </div>
+
+  <!-- UI -->
+  <div class="ui" id="ui">
+    <div class="nav prev hide" id="prev">‹</div>
+    <div class="nav next" id="next">›</div>
+    <div class="progress" id="progress"></div>
+    <div class="swipe-hint" id="swipeHint">swipe or tap ➝ 💕</div>
+  </div>
+
+<script>
+/* =====================================================================
+   CONTENT — every page's English lines, in cursive (from the heart ❤️)
+===================================================================== */
+const NAME = "Janhavi";
+
+const PAGES = [
+  { img:"download (3).jpg", pos:"top",
+    html:`<p>You are my first prayer every morning,<br/>and my last thought every night… <span class="emo">❤️😘</span></p>` },
+
+  { img:"Adorable love hearts phone background, valentines day wallpaper.jpg", pos:"center",
+    html:`<p>When I look at you, I feel like<br/>God has answered every prayer of mine… <span class="emo">🥰💕</span></p>` },
+
+  { img:"download (4).jpg", pos:"center",
+    html:`<p>Every colour in my world<br/>is only because of you… <span class="emo">🌸❤️</span></p>` },
+
+  { img:"download.jpg", pos:"center",
+    html:`<p>I fell in love only once,<br/>and it was with you — forever… <span class="emo">😘❤️</span></p>` },
+
+  { img:"download (1).jpg", pos:"center",
+    html:`<p>Never let go of my hand…<br/>I want you in every single lifetime <span class="emo">🤝💖</span></p>` },
+
+  { img:"download (2).jpg", pos:"center",
+    html:`<p>This little life of mine,<br/>I have written it all in your name… <span class="emo">❤️😚</span></p>` },
+
+  { img:"j_.jpg", pos:"top",
+    html:`<p>With you, every moment feels like a festival,<br/>and your smile is my favourite thing… <span class="emo">🐻💗</span></p>` },
+
+  { img:"Pinteresty themes.jpg", pos:"center",
+    html:`<p>There is only one mark on my heart,<br/>and that mark is only yours… <span class="emo">💞😘</span></p>` },
+
+  { img:"happy birthday sticker.jpg", pos:"bottom",
+    html:`<p><span class="name">Happy Birthday, ${NAME}! 🎂</span>Keep smiling like this, always and forever… <span class="emo">🎀😘</span></p>` },
+
+  { img:"download (5).jpg", pos:"top",
+     },
+
+  { frame:true, pos:"frame",
+    note:`<p>My love… my most beautiful picture 💗<br/>Looking at you is my favourite habit… 😘</p>` },
+
+  { img:"cuties!.jpg", pos:"top" }
+];
+
+/* =====================================================================
+   BUILD SLIDES
+===================================================================== */
+const track = document.getElementById('track');
+const deck  = document.getElementById('deck');
+const ui    = document.getElementById('ui');
+deck.style.setProperty('--n', PAGES.length);
+track.style.setProperty('--n', PAGES.length);
+document.querySelector('.deck').style.setProperty('--n', PAGES.length);
+
+PAGES.forEach((p,i)=>{
+  const slide = document.createElement('div');
+  slide.className = 'slide';
+
+  if(p.frame){
+    slide.innerHTML = `
+      <div class="card">
+        <div class="frame-stage">
+          <div class="frame-inner">
+            <img class="frame-tpl" src="Aesthetic pink collage template 🩷_ Cute photo frame edit ✨.jpg" alt="frame"/>
+            <img class="baby" id="babyImg" src="baby.jpg" alt="my baby"
+                 onerror="(function(im){var t=['baby.jpeg','baby.png','baby.JPG','Baby.jpg','baby.PNG'];im._i=im._i||0;if(im._i<t.length){im.src=t[im._i++];}else{im.style.display='none';document.getElementById('babyMissing').style.display='flex';}})(this)"/>
+            <div class="baby-missing" id="babyMissing" style="display:none">
+              Your photo will appear here 💗<br/>(save the swing photo as <b>baby.jpg</b> in this folder)
+            </div>
+            <div class="frame-note">${p.note}</div>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    const contain = (p.img.indexOf('happy birthday')>-1) ? ' contain' : '';
+    const cap = p.html ? `<div class="cap pos-${p.pos}">${p.html}</div>` : '';
+    slide.innerHTML = `
+      <div class="card">
+        <img class="card__bg${contain}" src="${p.img}" alt=""/>
+        ${cap}
+      </div>`;
+  }
+  track.appendChild(slide);
+});
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+
+/* progress dots */
+const progress = document.getElementById('progress');
+PAGES.forEach((_,i)=>{
+  const d=document.createElement('div'); d.className='dot'; progress.appendChild(d);
+});
+const counter=document.createElement('span'); counter.className='counter';
+progress.appendChild(counter);
+const dots=Array.from(progress.querySelectorAll('.dot'));
+
+/* =====================================================================
+   NAVIGATION
+===================================================================== */
+let index = 0;
+let dragging=false, startX=0, dx=0;
+const prevBtn=document.getElementById('prev');
+const nextBtn=document.getElementById('next');
+const swipeHint=document.getElementById('swipeHint');
+
+function render(animate=true){
+  track.style.transition = animate ? 'transform .72s cubic-bezier(.16,1,.3,1)' : 'none';
+  track.style.transform = `translateX(${-index*100}vw)`;
+  slides.forEach((s,i)=>s.classList.toggle('active', i===index));
+  dots.forEach((d,i)=>d.classList.toggle('on', i===index));
+  counter.textContent = `${index+1}/${PAGES.length}`;
+  prevBtn.classList.toggle('hide', index===0);
+  nextBtn.classList.toggle('hide', index===PAGES.length-1);
+  if(index>0 && swipeHint){ swipeHint.style.display='none'; }
+  if(index===PAGES.length-1){ celebrate(); }
+}
+function go(n){
+  const t=Math.max(0,Math.min(PAGES.length-1,n));
+  if(t===index) return;
+  index=t; render(); ping();
+}
+nextBtn.addEventListener('click',()=>go(index+1));
+prevBtn.addEventListener('click',()=>go(index-1));
+window.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') go(index+1);
+  if(e.key==='ArrowLeft') go(index-1);
+});
+
+/* drag / swipe */
+deck.addEventListener('pointerdown',e=>{
+  dragging=true; startX=e.clientX; dx=0;
+  track.style.transition='none';
+});
+deck.addEventListener('pointermove',e=>{
+  if(!dragging) return;
+  dx=e.clientX-startX;
+  track.style.transform=`translateX(calc(${-index*100}vw + ${dx}px))`;
+});
+function endDrag(){
+  if(!dragging) return;
+  dragging=false;
+  if(dx<-55 && index<PAGES.length-1){ index++; ping(); }
+  else if(dx>55 && index>0){ index--; ping(); }
+  render();
+}
+deck.addEventListener('pointerup',endDrag);
+deck.addEventListener('pointercancel',endDrag);
+deck.addEventListener('pointerleave',endDrag);
+
+/* tap left/right zones (ignore drags & control clicks) */
+deck.addEventListener('click',e=>{
+  if(Math.abs(dx)>8) return;
+  const x=e.clientX/window.innerWidth;
+  if(x>0.62) go(index+1);
+  else if(x<0.38) go(index-1);
+});
+
+/* =====================================================================
+   FLOATING BACKGROUND HEARTS
+===================================================================== */
+const hb=document.getElementById('hearts-bg');
+const HEMO=['❤️','💕','💗','🌸','💞','🩷','💖'];
+function spawnHeart(){
+  const e=document.createElement('div');
+  e.className='fh';
+  e.textContent=HEMO[Math.floor(Math.random()*HEMO.length)];
+  const size=14+Math.random()*26;
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=size+'px';
+  e.style.setProperty('--drift',(Math.random()*120-60)+'px');
+  e.style.setProperty('--spin',(Math.random()*120-60)+'deg');
+  const dur=8+Math.random()*8;
+  e.style.animation=`floatUp ${dur}s linear forwards`;
+  hb.appendChild(e);
+  setTimeout(()=>e.remove(),dur*1000+200);
+}
+let heartTimer=setInterval(spawnHeart,650);
+for(let i=0;i<6;i++) setTimeout(spawnHeart,i*250);
+
+/* burst of hearts from a point (Web Animations API — no library needed) */
+function burst(cx,cy,count=18){
+  for(let i=0;i<count;i++){
+    const e=document.createElement('div');
+    e.textContent=HEMO[Math.floor(Math.random()*HEMO.length)];
+    e.style.cssText=`position:fixed;z-index:40;left:${cx}px;top:${cy}px;`+
+      `font-size:${16+Math.random()*22}px;pointer-events:none;will-change:transform,opacity;`;
+    document.body.appendChild(e);
+    const ang=Math.random()*Math.PI*2, dist=80+Math.random()*220;
+    const x=Math.cos(ang)*dist, y=Math.sin(ang)*dist-60;
+    const a=e.animate([
+      {transform:'translate(-50%,-50%) scale(.4) rotate(0deg)',opacity:1},
+      {transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(1.2) rotate(${Math.random()*240-120}deg)`,opacity:0}
+    ],{duration:1200+Math.random()*800,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+    a.onfinish=()=>e.remove();
+  }
+}
+
+/* =====================================================================
+   SOUND (gentle, WebAudio — no files needed)
+===================================================================== */
+let actx=null;
+function tone(freq,dur=0.18,type='sine',vol=0.06,delay=0){
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime+delay;
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type;o.frequency.value=freq;
+    o.connect(g);g.connect(actx.destination);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.start(t);o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function ping(){ tone(880,0.16,'sine',0.05); tone(1170,0.16,'sine',0.035,0.04); }
+function chord(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.5,'triangle',0.05,i*0.08)); }
+
+/* =====================================================================
+   CELEBRATION (last page)
+===================================================================== */
+let celebrated=false;
+function celebrate(){
+  if(celebrated) return; celebrated=true;
+  chord();
+  const cx=window.innerWidth/2, cy=window.innerHeight*0.4;
+  burst(cx,cy,26);
+  setTimeout(()=>burst(window.innerWidth*0.25,cy,16),300);
+  setTimeout(()=>burst(window.innerWidth*0.75,cy,16),550);
+}
+
+/* =====================================================================
+   INTRO — gift box opens, first page emerges
+===================================================================== */
+const intro=document.getElementById('intro');
+const gift=document.getElementById('gift');
+const giftGlow=document.getElementById('giftGlow');
+const bloom=document.getElementById('bloom');
+const tapHint=document.getElementById('tapHint');
+let opened=false;
+
+function openGift(){
+  if(opened) return; opened=true;
+
+  // sounds
+  ping(); setTimeout(()=>chord(),180);
+
+  const rect=gift.getBoundingClientRect();
+  const cx=rect.left+rect.width/2;
+  const cy=rect.top+rect.height*0.56;
+  bloom.style.left=cx+'px'; bloom.style.top=cy+'px';
+
+  // hint + glow
+  tapHint.style.transition='opacity .3s ease, transform .3s ease';
+  tapHint.style.opacity='0'; tapHint.style.transform='translateY(10px)';
+  giftGlow.style.transition='opacity .35s ease'; giftGlow.style.opacity='1';
+
+  // light bloom
+  bloom.style.opacity='1';
+  bloom.animate(
+    [{transform:'translate(-50%,-50%) scale(0)',opacity:.95},
+     {transform:'translate(-50%,-50%) scale(34)',opacity:0}],
+    {duration:1000,easing:'ease-out',fill:'forwards'});
+
+  // hearts burst out of the box
+  setTimeout(()=>burst(cx,cy,24),300);
+
+  // gift grows & fades (overrides the bob animation)
+  gift.animate(
+    [{transform:'scale(1.1)',opacity:1},{transform:'scale(1.4)',opacity:0}],
+    {duration:650,delay:420,easing:'ease-in',fill:'forwards'});
+
+  // whole intro fades, then hides
+  const introFade=intro.animate([{opacity:1},{opacity:0}],
+    {duration:520,delay:700,easing:'ease',fill:'forwards'});
+  introFade.onfinish=()=>{ intro.style.display='none'; };
+
+  // deck emerges — like a page rising out of the box
+  setTimeout(()=>{
+    deck.style.display='block';
+    ui.style.display='block';
+    render(false);
+    deck.style.opacity='1';
+    const a=deck.animate(
+      [{opacity:0, transform:'scale(.18) translateY(60px) rotate(-6deg)'},
+       {opacity:1, transform:'scale(1) translateY(0) rotate(0)'}],
+      {duration:1050,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'forwards'});
+    a.onfinish=()=>{ deck.style.transform='none'; slides[0].classList.add('active'); };
+    chord();
+  },950);
+}
+gift.addEventListener('click',openGift);
+
+/* prevent context menu on long press (mobile) */
+document.addEventListener('contextmenu',e=>e.preventDefault());
+</script>
+</body>
+</html>
